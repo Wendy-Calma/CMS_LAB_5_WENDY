@@ -1,36 +1,41 @@
-<?php include "includes/admin_header.php"; ?>
+<?php
+include "includes/header.php";
+include "includes/navigation.php";
 
-<div id="wrapper">
-    <?php include "includes/admin_navigation.php"; ?>
+?>
 
-    <div id="page-wrapper">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h1 class="page-header">
-                        Product Management
-                        <small>Admin Portal</small>
-                    </h1>
-
-                    <?php
-                    $source = isset($_GET['source']) ? $_GET['source'] : '';
-
-                    switch($source) {
-                        case 'add_product':
-                            include "includes/add_product.php";
-                            break;
-                        case 'edit_product':
-                            include "includes/edit_product.php";
-                            break;
-                        default:
-                            include "includes/view_all_products.php";
-                            break;
-                    }
-                    ?>
-                </div>
+<div id="page-wrapper">
+    <div class="container-fluid">
+        <!-- Page Heading -->
+        <div class="row">
+            <div class="col-lg-12">
+                <h1 class="page-header">
+                    Welcome to Admin
+                    <small>author</small>
+                </h1>
+            </div>
+            <div class="col-xs-12">
+                <?php
+                if (isset($_GET['source'])) {
+                    $source = $_GET['source'];
+                } else {
+                    $source = "";
+                }
+                switch ($source) {
+                    case 'add_product':
+                        include "./includes/add_product.php";
+                        break;
+                    case 'edit_product':
+                        include "./includes/edit_product.php";
+                        break;
+                    default:
+                        include "./includes/view_all_products.php";
+                        break;
+                }
+                ?>
             </div>
         </div>
     </div>
 </div>
 
-<?php include "includes/admin_footer.php"; ?>
+<?php include "includes/footer.php" ?>
